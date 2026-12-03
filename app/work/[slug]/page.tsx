@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import {readFile} from 'node:fs/promises'
 import path from 'node:path'
 import Link from 'next/link'
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(route: Route) {
   const project = await projectFor(route)
-  return {title:project.name, description:project.description}
+  return pageMetadata('/work/'+project.slug+'/', project.name, project.description)
 }
 
 export default async function CaseStudy(route: Route) {

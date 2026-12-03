@@ -1,6 +1,6 @@
+import { staticMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { engagements, planningRate } from '@/lib/content'
-export const metadata = {title:'Pricing'}
 export default function Pricing() {
   return <section className="section wrap inner">
     <div className="eyebrow">PRICING</div><h1>Budget for your <em>project.</em></h1>
@@ -14,3 +14,5 @@ export default function Pricing() {
     <h2>What shapes the estimate?</h2><p className="lead">A change to an existing flow can fit into a short engagement. A portal with multiple user roles, data migration or third-party integration needs separate estimates for design, implementation and testing. The figures above cover engineering time only.</p>
   </section>
 }
+
+export const metadata = staticMetadata('/pricing/')

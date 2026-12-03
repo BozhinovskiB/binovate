@@ -1,4 +1,5 @@
+import { pageMetadata } from '@/lib/seo'
 import {services} from '@/lib/content';import {notFound} from 'next/navigation';import Link from 'next/link';
 export function generateStaticParams(){return services.map(s=>({slug:s.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services.find(s=>s.slug===slug);return {title:s?.name||'Service'}}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services.find(s=>s.slug===slug);if (!s) notFound(); return pageMetadata('/services/'+s.slug+'/', s.name+' consulting and development', s.details[0].description)}
 export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services.find(s=>s.slug===slug);if(!s)notFound();return <section className="section wrap inner"><div className="eyebrow">{s.tag}</div><h1>{s.name}</h1><p className="lead">{s.description}</p><h2>What we deliver</h2><div className="cards">{s.details.map(d=><article className="servicecard" key={d.title}><h3>{d.title}</h3><p>{d.description}</p></article>)}</div><section className="study"><h2>Implementation example</h2><p>{s.example}</p></section><Link className="btn primary" href="/contact">Discuss your requirements</Link></section>}

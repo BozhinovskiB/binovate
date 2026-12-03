@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {solutions} from '@/lib/solutions'
@@ -8,7 +9,7 @@ async function lookup({params}:Route) {
   return solutions.find(item => item.slug === slug) ?? notFound()
 }
 export function generateStaticParams() {return solutions.map(({slug}) => ({slug}))}
-export async function generateMetadata(route:Route) {const item = await lookup(route); return {title:item.name,description:item.summary}}
+export async function generateMetadata(route:Route) {const item = await lookup(route); return pageMetadata('/solutions/'+item.slug+'/', item.name, item.summary)}
 
 export default async function Solution(route:Route) {
   const item = await lookup(route)

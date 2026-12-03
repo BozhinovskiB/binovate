@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Binovate website - initial implementation
 
 ## Run locally
@@ -18,6 +17,3 @@ Responsive dark agency homepage, navigation, six service routes, three anonymise
 
 ## Verification status
 Dependency installation could not run in the authoring environment because npm registry DNS was unavailable. No production build or rendered browser test was performed. The source is an initial implementation, not a completed reverse-engineering audit or production-ready release.
-=======
-# binovate
->>>>>>> d40209a565efe18ec8a463cf74e06659e7c75dca
